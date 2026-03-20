@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday ✨ | A Special Celebration</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A magical birthday celebration website made with love. Featuring interactive 3D cake, beautiful memories gallery, and heartfelt wishes.">
+  <meta name="keywords" content="birthday, celebration, wishes, memories, love">
+  <meta name="author" content="With Love">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Birthday ✨">
+  <meta property="og:description" content="A special birthday celebration made with love">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#ff6b9d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Birthday">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="apple-touch-icon" href="assets/images/icons/icon-192.png">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+  
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="assets/js/app.js" as="script">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <div class="loading-cake">🎂</div>
+      <div class="loading-text">Preparing your celebration...</div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skip to Content (Accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  
+  <!-- Floating Particles Container -->
+  <div class="particles-container" id="particles" aria-hidden="true"></div>
+  
+  <!-- Animated Background -->
+  <div class="animated-bg" aria-hidden="true"></div>
+  
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <!-- ============================================
+       HEADER / NAVIGATION
+       ============================================ -->
+  <header class="glass-header" id="header" role="banner">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">🎂</span>
+      <span class="logo-text">Happy Birthday</span>
+    </div>
+    
+    <nav class="nav-links" id="mainNav" role="navigation" aria-label="Main navigation">
+      <a href="#hero" class="nav-link active" data-section="hero">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="#memories" class="nav-link" data-section="memories">
+        <span class="nav-icon">💝</span>
+        <span>Memories</span>
+      </a>
+      <a href="#timeline" class="nav-link" data-section="timeline">
+        <span class="nav-icon">📅</span>
+        <span>Timeline</span>
+      </a>
+      <a href="#gallery" class="nav-link" data-section="gallery">
+        <span class="nav-icon">🖼️</span>
+        <span>Gallery</span>
+      </a>
+      <a href="#wishes" class="nav-link" data-section="wishes">
+        <span class="nav-icon">💌</span>
+        <span>Wishes</span>
+      </a>
+    </nav>
+    
+    <div class="header-actions">
+      <!-- Mic Status Indicator -->
+      <button class="mic-indicator-header" id="micIndicatorHeader" title="Microphone Status" aria-label="Toggle microphone">
+        <div class="mic-dot"></div>
+        <span class="mic-label">Mic</span>
+      </button>
+      
+      <!-- Sound Toggle -->
+      <button class="sound-toggle" id="soundToggle" title="Toggle Sound" aria-label="Toggle sound">
+        <span class="sound-icon">🔊</span>
+      </button>
+      
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+      
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+    <nav class="mobile-nav-links">
+      <a href="#hero" class="mobile-nav-link">
+        <span class="nav-emoji">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="#memories" class="mobile-nav-link">
+        <span class="nav-emoji">💝</span>
+        <span>Memories</span>
+      </a>
+      <a href="#timeline" class="mobile-nav-link">
+        <span class="nav-emoji">📅</span>
+        <span>Timeline</span>
+      </a>
+      <a href="#gallery" class="mobile-nav-link">
+        <span class="nav-emoji">🖼️</span>
+        <span>Gallery</span>
+      </a>
+      <a href="#wishes" class="mobile-nav-link">
+        <span class="nav-emoji">💌</span>
+        <span>Wishes</span>
+      </a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <p>Made with ❤️ for you</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MICROPHONE PERMISSION BANNER
+       ============================================ -->
+  <div class="mic-banner" id="micBanner" role="dialog" aria-label="Microphone permission">
+    <div class="mic-banner-content glass-effect">
+      <button class="mic-banner-close" id="micBannerClose" aria-label="Close">×</button>
+      <div class="mic-banner-icon">🎤</div>
+      <div class="mic-banner-text">
+        <h3>Enable Microphone</h3>
+        <p>Blow on your microphone to extinguish the candle! Just like real life! ✨</p>
+      </div>
+      <div class="mic-banner-actions">
+        <button class="btn btn-primary" id="enableMicBtn">
+          <span class="btn-icon">🎤</span>
+          <span>Enable Microphone</span>
+        </button>
+        <button class="btn btn-ghost" id="skipMicBtn">
+          <span>Maybe Later</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+    
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero" id="hero" aria-label="Birthday celebration hero section">
+      <div class="hero-content">
+        <!-- Hero Text Side -->
+        <div class="hero-text">
+          <!-- Animated Badge -->
+          <div class="badge glass-effect animate-fade-in">
+            <span class="badge-dot pulse"></span>
+            <span class="badge-text">It's a special day!</span>
+          </div>
+          
+          <!-- Main Heading with Typewriter -->
+          <h1 class="hero-title">
+            <span class="title-line gradient-text">Happy Birthday</span>
+            <span class="title-name" id="heroName" aria-live="polite"></span>
+            <span class="title-emoji bounce">🎉</span>
+          </h1>
+          
+          <!-- Subtitle -->
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+          
+          <!-- Blow Instructions -->
+          <div class="blow-instructions glass-effect" id="blowInstructions">
+            <div class="blow-icon">💨</div>
+            <div class="blow-text">
+              <strong>Blow to extinguish!</strong>
+              <span>Blow on your microphone or click the button below</span>
+            </div>
+            <div class="blow-visualizer" id="blowVisualizer" aria-hidden="true">
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+            </div>
+          </div>
+          
+          <!-- CTA Buttons -->
+          <div class="hero-buttons">
+            <button class="btn btn-primary glow-effect" id="blowCandleBtn">
+              <span class="btn-icon">🎂</span>
+              <span class="btn-text">Blow Candle</span>
+              <span class="btn-shine"></span>
+            </button>
+            <button class="btn btn-secondary glass-effect" id="rotateCakeBtn">
+              <span class="btn-icon">🔄</span>
+              <span class="btn-text">Rotate Cake</span>
+            </button>
+          </div>
+          
+          <!-- Candle Status -->
+          <div class="candle-status" id="candleStatus" role="status" aria-live="polite">
+            <div class="status-icon">🕯️</div>
+            <span class="status-text">Candle is lit - Make a wish and blow!</span>
+          </div>
+          
+          <!-- Countdown Timer -->
+          <div class="countdown-container glass-effect" id="countdown">
+            <div class="countdown-title">🎁 Birthday Countdown</div>
+            <div class="countdown-timer" role="timer" aria-label="Countdown to birthday">
+              <div class="countdown-item">
+                <span class="countdown-value" id="days">00</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="hours">00</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Three.js Cake Container -->
+        <div class="cake-container" id="cakeContainer">
+          <div class="cake-canvas-wrapper">
+            <canvas id="cakeCanvas" aria-label="Interactive 3D birthday cake"></canvas>
+            <!-- Cake Glow Effect -->
+            <div class="cake-glow" aria-hidden="true"></div>
+            <!-- Cake Controls -->
+            <div class="cake-controls glass-effect">
+              <button class="cake-control-btn" id="zoomInBtn" title="Zoom In" aria-label="Zoom in">
+                <span>➕</span>
+              </button>
+              <button class="cake-control-btn" id="zoomOutBtn" title="Zoom Out" aria-label="Zoom out">
+                <span>➖</span>
+              </button>
+              <button class="cake-control-btn" id="resetViewBtn" title="Reset View" aria-label="Reset view">
+                <span>🔄</span>
+              </button>
+            </div>
+            <!-- Drag Hint -->
+            <div class="drag-hint glass-effect" id="dragHint">
+              <span>👆 Drag to rotate • Scroll to zoom</span>
+            </div>
+          </div>
+          <!-- Relight Button -->
+          <button class="btn btn-relight glass-effect" id="relightBtn" style="display: none;">
+            <span class="btn-icon">✨</span>
+            <span>Relight Candle</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span class="scroll-text">Scroll to explore</span>
+        <div class="scroll-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MEMORIES INTRO SECTION
+         ========================================== -->
+    <section class="memories-intro section" id="memories" aria-label="Memories section">
+      <div class="section-container">
+        <!-- Floating decorations -->
+        <div class="floating-decor" aria-hidden="true">
+          <span class="decor-item decor-heart">💕</span>
+          <span class="decor-item decor-star">✨</span>
+          <span class="decor-item decor-heart">💖</span>
+          <span class="decor-item decor-star">🌟</span>
+          <span class="decor-item decor-heart">💗</span>
+        </div>
+
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag glass-effect">
+            <span class="tag-icon">📸</span>
+            <span>Our Beautiful Memories</span>
+          </span>
+          <h2 class="section-title">
+            <span class="title-line">Moments We've</span>
+            <span class="title-line gradient-text">Shared Together</span>
+          </h2>
+          <p class="section-subtitle">
+            Every picture tells a story, every moment is a treasure. 
+            Here's a collection of our most precious memories that make life beautiful. 💫
+          </p>
+        </div>
+
+        <!-- Memory Stats -->
+        <div class="memory-stats reveal-up">
+          <div class="stat-card glass-effect" data-tilt>
+            <div class="stat-icon">📷</div>
+            <div class="stat-number" data-count="127">0</div>
+            <div class="stat-label">Photos Together</div>
+            <div class="stat-sparkle" aria-hidden="true">✨</div>
+          </div>
+          <div class="stat-card glass-effect" data-tilt>
+            <div class="stat-icon">🗓️</div>
+            <div class="stat-number" data-count="365">0</div>
+            <div class="stat-label">Days of Joy</div>
+            <div class="stat-sparkle" aria-hidden="true">✨</div>
+          </div>
+          <div class="stat-card glass-effect" data-tilt>
+            <div class="stat-icon">💝</div>
+            <div class="stat-number" data-count="1000">0</div>
+            <div class="stat-label">Moments Shared</div>
+            <div class="stat-sparkle" aria-hidden="true">✨</div>
+          </div>
+          <div class="stat-card glass-effect" data-tilt>
+            <div class="stat-icon">🌟</div>
+            <div class="stat-number" data-count="999">0</div>
+            <div class="stat-label">Smiles Created</div>
+            <div class="stat-sparkle" aria-hidden="true">✨</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ==========================================
+         TIMELINE SECTION
+         ========================================== -->
+    <section class="timeline-section section" id="timeline" aria-label="Our journey timeline">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag glass-effect">
+            <span class="tag-icon">📅</span>
+            <span>Our Journey</span>
+          </span>
+          <h2 class="section-title">
+            <span class="title-line">A Timeline of</span>
+            <span class="title-line gradient-text">Beautiful Moments</span>
+          </h2>
+          <p class="section-subtitle">
+            From the first hello to countless adventures, here's our story through time.
+          </p>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="timeline" id="timeline-container" role="list" aria-label="Timeline of our journey">
+          <!-- Timeline items added dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         GALLERY SECTION
+         ========================================== -->
+    <section class="gallery-section section" id="gallery" aria-label="Photo gallery">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag glass-effect">
+            <span class="tag-icon">🖼️</span>
+            <span>Photo Gallery</span>
+          </span>
+          <h2 class="section-title">
+            <span class="title-line">Captured</span>
+            <span class="title-line gradient-text">In Frames</span>
+          </h2>
+          <p class="section-subtitle">
+            Click on any photo to view it in full glory. Each image holds a special place in our hearts.
+          </p>
+        </div>
+
+        <!-- Gallery Controls -->
+        <div class="gallery-controls reveal-up">
+          <!-- Gallery Filters -->
+          <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filter gallery">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              <span class="filter-icon">✨</span>
+              <span>All</span>
+            </button>
+            <button class="filter-btn" data-filter="adventures" role="tab" aria-selected="false">
+              <span class="filter-icon">🏔️</span>
+              <span>Adventures</span>
+            </button>
+            <button class="filter-btn" data-filter="celebrations" role="tab" aria-selected="false">
+              <span class="filter-icon">🎉</span>
+              <span>Celebrations</span>
+            </button>
+            <button class="filter-btn" data-filter="everyday" role="tab" aria-selected="false">
+              <span class="filter-icon">☀️</span>
+              <span>Everyday</span>
+            </button>
+            <button class="filter-btn" data-filter="favorites" role="tab" aria-selected="false">
+              <span class="filter-icon">💖</span>
+              <span>Favorites</span>
+            </button>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="view-toggle" role="group" aria-label="Change gallery view">
+            <button class="view-btn active" data-view="masonry" title="Masonry View" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="10" width="7" height="11" rx="1"/>
+              </svg>
+            </button>
+            <button class="view-btn" data-view="grid" title="Grid View" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </button>
+            <button class="view-btn" data-view="polaroid" title="Polaroid View" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="6" y="5" width="12" height="10" rx="1"/>
+                <line x1="8" y1="18" x2="16" y2="18" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid masonry" id="galleryGrid" role="list" aria-label="Photo gallery">
+          <!-- Gallery items added dynamically -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-container reveal-up">
+          <button class="btn btn-secondary load-more-btn" id="loadMoreBtn">
+            <span class="btn-text">Load More Memories</span>
+            <span class="btn-icon">📷</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         WISHES / MESSAGE SECTION
+         ========================================== -->
+    <section class="wishes-section section" id="wishes" aria-label="Birthday wishes">
+      <div class="section-container">
+        <!-- Section Header -->
+        <div class="section-header reveal-up">
+          <span class="section-tag glass-effect">
+            <span class="tag-icon">💌</span>
+            <span>From My Heart</span>
+          </span>
+          <h2 class="section-title">
+            <span class="title-line">A Special</span>
+            <span class="title-line gradient-text">Message For You</span>
+          </h2>
+        </div>
+
+        <!-- Letter Container -->
+        <div class="letter-container reveal-up">
+          <div class="letter glass-effect">
+            <div class="letter-seal">💝</div>
+            <div class="letter-fold"></div>
+            <div class="letter-content">
+              <p class="letter-greeting">My Dearest Love,</p>
+              <p class="letter-text">
+                On this beautiful day, I want to remind you how incredibly special you are to me. 
+                Every moment with you is a gift, every smile of yours lights up my world.
+              </p>
+              <p class="letter-text">
+                You've brought so much joy, laughter, and love into my life. I'm grateful for 
+                every adventure we've shared, every obstacle we've overcome together, and every 
+                quiet moment that we've cherished.
+              </p>
+              <p class="letter-text">
+                May this year bring you everything your heart desires - health, happiness, success, 
+                and endless reasons to smile. You deserve all the beautiful things life has to offer.
+              </p>
+              <p class="letter-text">
+                Thank you for being you. Thank you for being mine. Happy Birthday, my love! 🎂✨
+              </p>
+              <p class="letter-signature">
+                Forever yours,<br>
+                <span class="signature-name">With All My Love 💕</span>
+              </p>
+            </div>
+            <div class="letter-decoration" aria-hidden="true">
+              <span>💐</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wish Cards -->
+        <div class="wish-cards reveal-up">
+          <div class="wish-card glass-effect" data-tilt>
+            <div class="wish-icon">🌟</div>
+            <h4>Happiness</h4>
+            <p>May every day bring you moments of pure joy and contentment.</p>
+          </div>
+          <div class="wish-card glass-effect" data-tilt>
+            <div class="wish-icon">💪</div>
+            <h4>Strength</h4>
+            <p>May you have the courage to chase your dreams fearlessly.</p>
+          </div>
+          <div class="wish-card glass-effect" data-tilt>
+            <div class="wish-icon">❤️</div>
+            <h4>Love</h4>
+            <p>May you always feel loved, valued, and appreciated.</p>
+          </div>
+          <div class="wish-card glass-effect" data-tilt>
+            <div class="wish-icon">🌈</div>
+            <h4>Adventure</h4>
+            <p>May life surprise you with wonderful new experiences.</p>
+          </div>
+        </div>
+
+        <!-- Fun Facts -->
+        <div class="fun-facts reveal-up">
+          <h3 class="subsection-title">
+            <span class="icon">🎯</span>
+            <span>Fun Birthday Facts</span>
+          </h3>
+          <div class="facts-grid">
+            <div class="fact-card glass-effect">
+              <span class="fact-icon">♈</span>
+              <span class="fact-text">Your zodiac sign brings creativity and passion!</span>
+            </div>
+            <div class="fact-card glass-effect">
+              <span class="fact-icon">🌸</span>
+              <span class="fact-text">Your birth flower symbolizes beauty and grace</span>
+            </div>
+            <div class="fact-card glass-effect">
+              <span class="fact-icon">💎</span>
+              <span class="fact-text">Your birthstone represents love and strength</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="final-cta reveal-up">
+          <div class="cta-content glass-effect">
+            <div class="cta-emoji bounce">🎉</div>
+            <h3>Let's Celebrate!</h3>
+            <p>Here's to another amazing year of life, love, and laughter!</p>
+            <button class="btn btn-primary btn-large" id="celebrateBtn">
+              <span class="btn-icon">🎊</span>
+              <span>Start Celebration</span>
+              <span class="btn-shine"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       LIGHTBOX MODAL
+       ============================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer" aria-hidden="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-container">
+      <!-- Close Button -->
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      
+      <!-- Previous Button -->
+      <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      
+      <!-- Lightbox Content -->
+      <div class="lightbox-content">
+        <div class="lightbox-image-container">
+          <img src="" alt="" class="lightbox-image" id="lightboxImage">
+          <div class="lightbox-loader">
+            <div class="loader-spinner"></div>
+          </div>
+        </div>
+        <div class="lightbox-info">
+          <h3 class="lightbox-title" id="lightboxTitle"></h3>
+          <p class="lightbox-caption" id="lightboxCaption"></p>
+          <div class="lightbox-meta">
+            <span class="lightbox-date" id="lightboxDate"></span>
+            <span class="lightbox-separator">•</span>
+            <span class="lightbox-category" id="lightboxCategory"></span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Next Button -->
+      <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+      
+      <!-- Lightbox Counter -->
+      <div class="lightbox-counter" id="lightboxCounter">1 / 12</div>
+      
+      <!-- Lightbox Thumbnails -->
+      <div class="lightbox-thumbnails" id="lightboxThumbnails"></div>
+      
+      <!-- Lightbox Actions -->
+      <div class="lightbox-actions">
+        <button class="lightbox-action-btn" id="lightboxZoom" title="Zoom" aria-label="Toggle zoom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+          </svg>
+        </button>
+        <button class="lightbox-action-btn" id="lightboxFavorite" title="Favorite" aria-label="Toggle favorite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+        <button class="lightbox-action-btn" id="lightboxDownload" title="Download" aria-label="Download image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+        </button>
+        <button class="lightbox-action-btn" id="lightboxShare" title="Share" aria-label="Share image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       WISH MODAL (After Blowing Candle)
+       ============================================ -->
+  <div class="modal-overlay" id="wishModal" role="dialog" aria-label="Make a wish" aria-hidden="true">
+    <div class="modal-content glass-effect">
+      <div class="modal-confetti" id="modalConfetti" aria-hidden="true"></div>
+      <div class="modal-icon bounce">🎉</div>
+      <h2 class="modal-title">Make a Wish!</h2>
+      <p class="modal-message">
+        Close your eyes, take a deep breath, and make your most heartfelt wish. 
+        May all your dreams come true this year! 💫
+      </p>
+      <div class="modal-hearts">
+        <span class="heart-float">💖</span>
+        <span class="heart-float">💝</span>
+        <span class="heart-float">💗</span>
+      </div>
+      <button class="btn btn-primary" id="closeModal">
+        <span>Continue Celebration</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       CELEBRATION OVERLAY
+       ============================================ -->
+  <div class="celebration-overlay" id="celebrationOverlay" aria-hidden="true">
+    <div class="fireworks-container" id="fireworksContainer"></div>
+  </div>
+
+  <!-- ============================================
+       CONFETTI CANVAS
+       ============================================ -->
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================
+       TOAST NOTIFICATIONS
+       ============================================ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ============================================
+       BACK TO TOP BUTTON
+       ============================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-decoration" aria-hidden="true">
+        <div class="footer-wave">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
+            <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5"></path>
+            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,googletag172.46-45.71,248.8-84.81V0Z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="footer-hearts">
+        <span>💖</span>
+        <span>💝</span>
+        <span>💗</span>
+        <span>💓</span>
+        <span>💕</span>
+      </div>
+      <p class="footer-text">Made with love for someone special</p>
+      <p class="footer-copyright">© 2024 Happy Birthday Website ✨</p>
+      <div class="footer-links">
+        <button class="footer-link" id="resetPrefsBtn">Reset Preferences</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js Particle Canvas Container -->
+<div class="envelope-particle-container" id="envelopeParticles"></div>
+
+<!-- Floating Envelope Component -->
+<a 
+  href="https://letter-self-two.vercel.app/" 
+  class="floating-envelope"
+  id="floatingEnvelope"
+  aria-label="Open my letter"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <!-- Dreamy ambient glow layers -->
+  <div class="floating-envelope__aura" aria-hidden="true">
+    <div class="aura-layer aura-layer--1"></div>
+    <div class="aura-layer aura-layer--2"></div>
+    <div class="aura-layer aura-layer--3"></div>
+  </div>
+
+  <!-- Pulsing ring effect -->
+  <div class="floating-envelope__rings" aria-hidden="true">
+    <span class="ring ring--1"></span>
+    <span class="ring ring--2"></span>
+    <span class="ring ring--3"></span>
+  </div>
+
+  <!-- Main envelope card -->
+  <div class="floating-envelope__card">
+    <!-- Envelope body -->
+    <div class="floating-envelope__body">
+      <div class="envelope-texture"></div>
+      <div class="envelope-shine"></div>
+    </div>
+    
+    <!-- Letter inside -->
+    <div class="floating-envelope__letter">
+      <div class="letter-content">
+        <svg class="letter-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <div class="letter-lines">
+          <span class="line"></span>
+          <span class="line short"></span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Envelope flap -->
+    <div class="floating-envelope__flap">
+      <div class="flap-front"></div>
+      <div class="flap-shadow"></div>
+    </div>
+    
+    <!-- Wax seal with heart -->
+    <div class="floating-envelope__seal">
+      <div class="seal-shine"></div>
+      <svg class="seal-heart" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+
+    <!-- Floating mini hearts around envelope -->
+    <div class="floating-envelope__mini-hearts" aria-hidden="true">
+      <span class="mini-heart" style="--delay: 0s; --x: -20px; --y: -15px;">❤</span>
+      <span class="mini-heart" style="--delay: 0.5s; --x: 25px; --y: -10px;">❤</span>
+      <span class="mini-heart" style="--delay: 1s; --x: -15px; --y: 20px;">❤</span>
+      <span class="mini-heart" style="--delay: 1.5s; --x: 20px; --y: 15px;">❤</span>
+    </div>
+  </div>
+
+  <!-- Label with glassmorphism -->
+  
+</a>
+
+  <audio id="birthdaySong" preload="auto">
+  <source src="assets/audio/blow.mp3" type="audio/mpeg">
+</audio>
+
+  <!-- ============================================
+       SCRIPTS
+       ============================================ -->
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Custom Scripts -->
+  <script src="assets/js/cake3d.js"></script>
+  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/envelop.js"> </script>
+  
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('✅ Service Worker registered'))
+          .catch(err => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
